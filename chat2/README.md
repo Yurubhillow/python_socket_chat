@@ -1,4 +1,4 @@
-# GroupXX — Distributed Task Service (Sockets + RPC)
+# Group2 — Distributed Task Service (Sockets + RPC)
 BIT 4209 Distributed Systems — Group Assignment
 
 This project implements the same **Distributed Task Service** twice:
