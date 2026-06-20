@@ -14,7 +14,7 @@ import json
 import struct
 import argparse
 
-TIMEOUT_SECONDS = 5  # assignment requirement: 5s client-side timeout
+TIMEOUT_SECONDS = 5  # assignment requirement: 500s client-side timeout
 
 
 def send_framed(sock, payload_dict):
@@ -90,10 +90,12 @@ def build_request():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Distributed Task Service - Socket Client")
+    parser = argparse.ArgumentParser(
+        description="Distributed Task Service - Socket Client")
     parser.add_argument("--host", required=True,
-                         help="Server IP address (e.g. 192.168.1.10) - required, no hardcoded localhost")
-    parser.add_argument("--port", type=int, default=55555, help="Server port (default 55555)")
+                        help="Server IP address (e.g. 192.168.1.10) - required, no hardcoded localhost")
+    parser.add_argument("--port", type=int, default=55555,
+                        help="Server port (default 55555)")
     args = parser.parse_args()
 
     client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -106,7 +108,8 @@ def main():
     try:
         client.connect((args.host, args.port))
     except socket.timeout:
-        print("[ERROR] Connection attempt timed out. Is the server running and reachable?")
+        print(
+            "[ERROR] Connection attempt timed out. Is the server running and reachable?")
         return
     except (ConnectionRefusedError, OSError) as e:
         print(f"[ERROR] Could not connect to server: {e}")
@@ -152,7 +155,8 @@ def main():
                 else:
                     print(f"  Result: {result}")
             else:
-                print(f"  Error [{response.get('error_code')}]: {response.get('message')}")
+                print(
+                    f"  Error [{response.get('error_code')}]: {response.get('message')}")
             print()
     except KeyboardInterrupt:
         print("\nInterrupted by user.")

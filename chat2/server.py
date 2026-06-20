@@ -147,7 +147,8 @@ def handle_client(conn, addr):
                 break
 
             if op == "get_history":
-                send_framed(conn, {"status": "ok", "result": get_history_snapshot()})
+                send_framed(
+                    conn, {"status": "ok", "result": get_history_snapshot()})
                 continue
 
             if op not in OPS:
@@ -188,17 +189,19 @@ def handle_client(conn, addr):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Distributed Task Service - Socket Server")
+    parser = argparse.ArgumentParser(
+        description="Distributed Task Service - Socket Server")
     parser.add_argument("--host", default="0.0.0.0",
-                         help="Bind address (default 0.0.0.0 = all interfaces)")
+                        help="Bind address (default 0.0.0.0 = all interfaces)")
     parser.add_argument("--port", type=int, default=55555,
-                         help="Port to listen on (default 55555)")
+                        help="Port to listen on (default 55555)")
     args = parser.parse_args()
 
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server.bind((args.host, args.port))
-    server.listen(5)  # backlog of 5 is plenty for "at least 3 concurrent clients"
+    # backlog of 5 is plenty for "at least 3 concurrent clients"
+    server.listen(5)
 
     print("=" * 50)
     print("  Distributed Task Service - SOCKET SERVER")
@@ -208,7 +211,8 @@ def main():
     try:
         while True:
             conn, addr = server.accept()
-            t = threading.Thread(target=handle_client, args=(conn, addr), daemon=True)
+            t = threading.Thread(target=handle_client,
+                                 args=(conn, addr), daemon=True)
             t.start()
     except KeyboardInterrupt:
         print("\n[!] Server shutting down...")
